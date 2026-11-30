@@ -1,0 +1,11 @@
+status code
+
+200	OK	Successful GET, PUT, DELETE
+201	Created	Successful POST that created something
+204	No Content	Success, nothing to return
+400	Bad Request	Missing or invalid input
+401	Unauthorized	Not logged in
+403	Forbidden	Logged in but not allowed
+404	Not Found	Resource doesn't exist
+409	Conflict	Duplicate, e.g. email already exists
+500	Server Error	Unexpected error in your code or DB
