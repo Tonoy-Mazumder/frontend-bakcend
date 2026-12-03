@@ -1,28 +1,21 @@
-import express from "express"
-import cors from "cors"
-import 'dotenv/config'
-import connectDB from "./src/config/db.js"
+import "dotenv/config";
 
+import app from "./app.js";
+import connectDB from "./src/config/db.js";
 
-const app = express()
-app.use(cors())
-app.use(express.json())
-const port = process.env.PORT
+const PORT = process.env.PORT || 8000;
 
+const startServer = async () => {
+  try {
+    await connectDB();
 
- const startServer = async () =>{
-  try{
-    await connectDB()
-    app.listen(port,(req,res)=>{
-      console.log('server running')
-    })
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
   }
-  catch(error){
-    console.log(error)
-  }
- }
- startServer()
-app.get('/', (req, res) => {
-  res.send("Hello server")
-})
+};
 
+startServer();
